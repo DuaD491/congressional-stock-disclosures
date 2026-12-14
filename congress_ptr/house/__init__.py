@@ -1,0 +1,1 @@
+"""House-specific ingestion helpers."""

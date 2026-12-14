@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=65", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "congress-ptr"
+version = "0.1.0"
+description = "Code accompanying a point-in-time study of U.S. congressional stock purchase disclosures"
+readme = "README.md"
+authors = [{ name = "Vlad Dumitrescu" }]
+requires-python = ">=3.12"
+dependencies = [
+    "requests>=2.31.0",
+    "pdfplumber>=0.11.0",
+    "yfinance>=0.2.54",
+    "scikit-learn>=1.8.0",
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+    "python-dotenv>=1.0",
+    "PyYAML>=6.0",
+    "xgboost>=3.2.0",
+    "vectorbt==1.0.0",
+    "plotly>=6.8.0,<7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+ptr = "congress_ptr.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["congress_ptr*"]
